@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lindsay Lust's portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config for Comic Sans & Colors -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Comic Sans MS"', '"Comic Sans"', 'cursive', 'sans-serif'],
+                        display: ['"Comic Sans MS"', '"Comic Sans"', 'cursive', 'sans-serif'],
+                        mono: ['"Comic Sans MS"', '"Comic Sans"', 'cursive', 'monospace'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#07080c',
+                            900: '#0d0f17',
+                            800: '#151824',
+                            700: '#1f2436',
+                        },
+                        accent: {
+                            cyan: '#38bdf8',    // Vibrant Blue
+                            purple: '#f97316',  // Vibrant Orange
+                            emerald: '#fb923c', // Warm Amber-Orange
+                            amber: '#0284c7'    // Deep Ocean Blue
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Global Comic Sans Enforcement & Custom Scrollbar -->
+    <style>
+        html, body, *, *::before, *::after {
+            font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif !important;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07080c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2436;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f97316;
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-slate-200 font-sans antialiased selection:bg-orange-500/30 selection:text-orange-300 overflow-x-hidden">
+
+    <!-- Background Ambient Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-orange-500/15 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] bg-sky-500/15 rounded-full blur-[140px]"></div>
+        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-orange-500/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- =====================================================================
+         NAVIGATION BAR
+    ====================================================================== -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-dark-950/80 backdrop-blur-md border-b border-slate-800/70 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-purple p-0.5 shadow-lg shadow-accent-cyan/20 group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-dark-950 rounded-[10px] flex items-center justify-center font-mono font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-accent-purple">
+                        LL
+                    </div>
+                </div>
+                <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
+                    Lindsay Lust's <span class="text-accent-cyan">portfolio</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#projects" class="hover:text-white transition-colors">Projects & Games</a>
+                <a href="#biography" class="hover:text-white transition-colors">Biography</a>
+                <a href="#contact" class="px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-white border border-slate-700/80 transition-all">
+                    Let's Talk
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-dark-800 border border-slate-800 text-slate-300 hover:text-white">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
+            <a href="#projects" class="mobile-link block px-4 py-3 rounded-xl text-slate-300 hover:bg-dark-800 hover:text-white font-medium">Projects & Games</a>
+            <a href="#biography" class="mobile-link block px-4 py-3 rounded-xl text-slate-300 hover:bg-dark-800 hover:text-white font-medium">Biography</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl bg-accent-cyan/10 text-accent-cyan font-semibold">Contact & Resume</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN CONTENT
+    ====================================================================== -->
+    <main class="relative z-10 pt-24 pb-20">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 md:pt-20 md:pb-28">
+            <div class="max-w-3xl space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-800/90 border border-slate-700/80 text-xs font-mono text-accent-cyan">
+                    <span class="w-2 h-2 rounded-full bg-accent-emerald animate-ping"></span>
+                    <span>LINDSAY LUST'S PORTFOLIO // GAME DEV & ANIMATION</span>
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.15]">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-accent-purple to-accent-emerald">
+                        Lindsay Lust's portfolio
+                    </span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
+                    Welcome to <strong class="text-slate-200">Lindsay Lust's portfolio</strong> — showcasing Gameplay Programming, 2D Character Animation, Illustration, and Electronic Music Production. Bridging tactile Unity/C# mechanics with expressive hand-drawn art and adaptive soundtracks.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-dark-950 font-semibold shadow-lg shadow-sky-500/20 flex items-center gap-2 transition-all">
+                        <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                        <span>Explore Projects</span>
+                    </a>
+                    <a href="#contact" class="px-6 py-3.5 rounded-xl bg-dark-800 hover:bg-dark-700 text-white font-medium border border-orange-500/40 hover:border-orange-400 flex items-center gap-2 transition-all">
+                        <i data-lucide="mail" class="w-5 h-5 text-accent-purple"></i>
+                        <span>Get In Touch</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-slate-800/80 max-w-sm">
+                    <div>
+                        <div class="font-display text-2xl font-bold text-white">15+</div>
+                        <div class="text-xs text-slate-400 font-mono">Art & Animation Works</div>
+                    </div>
+                    <div>
+                        <div class="font-display text-2xl font-bold text-white">2 Yrs</div>
+                        <div class="text-xs text-slate-400 font-mono">Unity & C# Experience</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FILTERABLE PROJECTS & GAMES SHOWCASE -->
+        <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/60">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-wider text-accent-cyan">Portfolio Archive</span>
+                    <div class="flex flex-wrap items-center gap-3 mt-1">
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Projects, Animation & Systems</h2>
+                        <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-accent-purple/20 hover:bg-accent-purple/30 text-accent-purple border border-accent-purple/40 text-xs font-mono font-semibold inline-flex items-center gap-1.5 transition-all active:scale-95" title="Load local art or video files to preview">
+                            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                            <span>Load Local Media</span>
+                            <input type="file" id="local-media-loader" multiple accept="image/*,video/*" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div id="project-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-accent-cyan text-dark-950 font-semibold transition-all">
+                        All Work
+                    </button>
+                    <button data-filter="personal" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                        Personal Projects
+                    </button>
+                    <button data-filter="class" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                        Class Projects
+                    </button>
+                    <button data-filter="professional" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                        Professional Projects
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Projects Grid -->
+            <div id="personal-subfilters" class="hidden flex-wrap items-center gap-2 mb-6 p-3 rounded-2xl bg-dark-900/80 border border-slate-800/80">
+                <span class="text-xs text-slate-400 mr-1 flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-3.5 h-3.5 text-accent-purple"></i>
+                    <span>Personal Sub-Sections:</span>
+                </span>
+                <button data-subfilter="all" class="personal-subfilter-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-accent-purple text-white transition-all">
+                    All Personal
+                </button>
+                <button data-subfilter="2d-animation" class="personal-subfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                    2D Animation
+                </button>
+                <button data-subfilter="3d-animation" class="personal-subfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                    3D Animation
+                </button>
+                <button data-subfilter="digital-drawings" class="personal-subfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                    Fully Rendered Drawings (Digital)
+                </button>
+                <button data-subfilter="traditional-art" class="personal-subfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                    Traditional Art
+                </button>
+                <button data-subfilter="music" class="personal-subfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                    Music
+                </button>
+            </div>
+
+            <!-- Class Projects Sub-Section Filter Bar -->
+            <div id="class-subfilters" class="hidden flex-wrap items-center gap-2 mb-6 p-3 rounded-2xl bg-dark-900/80 border border-slate-800/80">
+                <span class="text-xs text-slate-400 mr-1 flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-3.5 h-3.5 text-accent-cyan"></i>
+                    <span>Class Sub-Sections:</span>
+                </span>
+                <button data-subfilter="all" class="class-subfilter-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-accent-cyan text-dark-950 transition-all">
+                    All Class
+                </button>
+                <button data-subfilter="unity" class="class-subfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                    Unity
+                </button>
+                <button data-subfilter="animation" class="class-subfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                    Animation
+                </button>
+                <button data-subfilter="music-soundscapes" class="class-subfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                    Music/Soundscapes
+                </button>
+                <button data-subfilter="traditional" class="class-subfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium bg-dark-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all">
+                    Traditional
+                </button>
+            </div>
+
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards injected here by script -->
+            </div>
+        </section>
+
+        <!-- 3. BIOGRAPHY SECTION -->
+        <section id="biography" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/60">
+            <div class="rounded-3xl bg-dark-900/90 border border-slate-800 p-8 sm:p-10 relative overflow-hidden">
+                <!-- Subtle Blue & Orange Glow -->
+                <div class="absolute -top-24 -left-24 w-64 h-64 bg-accent-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-accent-purple/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <!-- Left Column: Bio Narrative -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <span class="text-xs font-mono uppercase tracking-wider text-accent-purple">About Me</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+                            Biography
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Hi! I'm <strong class="text-accent-cyan">Lindsay Lust</strong> — a game developer, 2D/3D animator, digital &amp; traditional illustrator, and electronic music producer passionate about bringing expressive characters and interactive worlds to life.
+                        </p>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                            With 2 years of experience building gameplay mechanics in Unity and C#, alongside frame-by-frame character animation, storyboarding, and custom sound design, I love combining code, art, and music into cohesive creative experiences.
+                        </p>
+                    </div>
+
+                    <!-- Right Column: Quick Focus Highlights -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <div class="p-4 rounded-2xl bg-dark-950/90 border border-slate-800 flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-accent-cyan/15 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan shrink-0">
+                                <i data-lucide="code-2" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-white">Game Development</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">Unity, C# gameplay systems, physics &amp; interactive mechanics</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-dark-950/90 border border-slate-800 flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-accent-purple/15 border border-accent-purple/30 flex items-center justify-center text-accent-purple shrink-0">
+                                <i data-lucide="palette" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-white">Animation &amp; Illustration</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">2D/3D character animation, animatics, digital &amp; traditional art</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-dark-950/90 border border-slate-800 flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-accent-cyan/15 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan shrink-0">
+                                <i data-lucide="music" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-white">Music &amp; Soundscapes</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">Original electronic soundtracks, SFX &amp; audio storytelling</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CONTACT & RESUME SECTION -->
+        <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="rounded-3xl bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900 border border-slate-800 p-8 sm:p-12 relative overflow-hidden">
+                <!-- Decorative Glow -->
+                <div class="absolute -right-20 -bottom-20 w-72 h-72 bg-accent-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="text-xs font-mono uppercase tracking-wider text-accent-cyan">Get In Touch</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+                            Ready to build something extraordinary?
+                        </h2>
+                        <p class="text-slate-400 text-sm sm:text-base max-w-xl">
+                            Whether you need a gameplay programmer, 2D or 3D animator, or a custom soundtrack, my inbox is open. I am also open to discussing traditional and digital art commissions.
+                        </p>
+
+                        <!-- Copyable Email Bar -->
+                        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-md">
+                            <div class="flex-1 px-4 py-3 rounded-xl bg-dark-950 border border-slate-700/80 font-mono text-sm text-slate-200 flex items-center justify-between">
+                                <span id="email-text">lindsaylust05@gmail.com</span>
+                                <button onclick="copyEmail()" class="ml-2 p-1.5 rounded-lg hover:bg-dark-800 text-accent-cyan transition-colors" title="Copy Email">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <button onclick="copyEmail()" id="copy-btn-label" class="px-5 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-dark-950 font-semibold text-sm transition-all shrink-0 shadow-md shadow-orange-500/20">
+                                Copy Email
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Resume & Social Links -->
+                    <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
+                        <a href="#resume-preview" onclick="openResumeModal(event)" class="px-6 py-4 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-dark-950 font-bold flex items-center justify-between shadow-lg shadow-sky-500/20 transition-all group">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="file-text" class="w-5 h-5 text-dark-950"></i>
+                                <span>View Interactive Resume / CV</span>
+                            </span>
+                            <i data-lucide="arrow-up-right" class="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </a>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                            <a href="https://github.com/Muddkippz411" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-dark-950/90 hover:bg-dark-800 border border-slate-800 flex flex-col items-center justify-center gap-1.5 text-slate-300 hover:text-white transition-all">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                                <span class="text-xs font-mono">GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/lindsay-lust-b13a13309/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-dark-950/90 hover:bg-dark-800 border border-slate-800 flex flex-col items-center justify-center gap-1.5 text-slate-300 hover:text-accent-cyan transition-all">
+                                <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                <span class="text-xs font-mono">LinkedIn</span>
+                            </a>
+                            <a href="https://www.instagram.com/muddkippz411/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-dark-950/90 hover:bg-dark-800 border border-slate-800 flex flex-col items-center justify-center gap-1.5 text-slate-300 hover:text-accent-purple transition-all">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                                <span class="text-xs font-mono">Instagram</span>
+                            </a>
+                            <a href="https://muddkippz411.itch.io/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-dark-950/90 hover:bg-dark-800 border border-slate-800 flex flex-col items-center justify-center gap-1.5 text-slate-300 hover:text-accent-cyan transition-all">
+                                <i data-lucide="gamepad" class="w-5 h-5"></i>
+                                <span class="text-xs font-mono">Itch.io</span>
+                            </a>
+                            <a href="https://on.soundcloud.com/g6cee39rLYA1H3WoPM" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-dark-950/90 hover:bg-dark-800 border border-slate-800 flex flex-col items-center justify-center gap-1.5 text-slate-300 hover:text-accent-purple transition-all">
+                                <i data-lucide="disc" class="w-5 h-5"></i>
+                                <span class="text-xs font-mono">SoundCloud</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="border-t border-slate-800/70 py-8 text-center text-xs font-mono text-slate-500">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 LINDSAY LUST'S PORTFOLIO. BUILT WITH CLEAN HTML & TAILWIND.</p>
+            <p class="text-slate-600">PRESS [ESC] TO CLOSE MODALS</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         PROJECT / ESSAY DETAIL MODAL
+    ====================================================================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-dark-950/85 backdrop-blur-md">
+        <div class="bg-dark-900 border border-slate-700/80 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative animate-in fade-in zoom-in-95 duration-200">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-5 right-5 p-2.5 rounded-xl bg-dark-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Modal Content Injected Dynamically -->
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TOAST NOTIFICATION
+    ====================================================================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="px-4 py-3 rounded-xl bg-dark-800 border border-accent-cyan/50 text-white shadow-xl flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-emerald"></i>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODULAR JAVASCRIPT (DATA + UI + MEDIA RENDERER)
+    ====================================================================== -->
+    <script>
+        /**
+         * 1. PORTFOLIO DATA CONFIGURATION
+         */
+        const PORTFOLIO_DATA = {
+            email: "lindsaylust05@gmail.com",
+            
+            projects: [
+                // --- PERSONAL PROJECTS ---
+                {
+                    id: "cafe-mudkip",
+                    title: "Café Afternoon with Mudkip",
+                    category: "personal",
+                    subCategory: "digital-drawings",
+                    categoryLabel: "Personal • Digital Drawing",
+                    year: "2026",
+                    role: "2D Digital Illustrator",
+                    summary: "Digital character scene depicting a relaxed outdoor café date with Mudkip over a croissant and iced drink.",
+                    tags: ["Digital Illustration", "Character Art", "Pokémon Fanart"],
+                    mediaType: "image",
+                    mediaSrc: "assets/IMG_0396.JPG",
+                    fileName: "IMG_0396.JPG",
+                    posterTheme: "mudkip-cafe",
+                    details: "Hand-painted digital illustration exploring cozy slice-of-life storytelling, environmental perspective, and warm color blocking in a park café setting.",
+                    highlights: [
+                        "Warm-vs-cool contrast between the stone plaza and vibrant character silhouettes",
+                        "Expressive character framing and environmental prop storytelling"
+                    ],
+                    links: [
+                        { label: "View GitHub Archive", url: "https://github.com/Muddkippz411" }
+                    ]
+                },
+                {
+                    id: "teatime-bellibolt",
+                    title: "Teatime with Bellibolt",
+                    category: "personal",
+                    subCategory: "digital-drawings",
+                    categoryLabel: "Personal • Digital Drawing",
+                    year: "2026",
+                    role: "2D Digital Illustrator",
+                    summary: "Character illustration sharing afternoon tea and pastries with Bellibolt at a sunlit patio table.",
+                    tags: ["Digital Illustration", "Character Design", "Color Study"],
+                    mediaType: "image",
+                    mediaSrc: "assets/IMG_0398.JPG",
+                    fileName: "IMG_0398.JPG",
+                    posterTheme: "bellibolt-tea",
+                    details: "A bright, whimsical digital painting focusing on character interaction, costume detail, and sunlit pastel background tones.",
+                    highlights: [
+                        "Custom trainer outfit design with layered accessories",
+                        "Cozy table composition with porcelain tea set props"
+                    ],
+                    links: [
+                        { label: "View GitHub Archive", url: "https://github.com/Muddkippz411" }
+                    ]
+                },
+                {
+                    id: "pokemon-center-arrival",
+                    title: "Pokémon Center Arrival",
+                    category: "personal",
+                    subCategory: "digital-drawings",
+                    categoryLabel: "Personal • Digital Drawing",
+                    year: "2026",
+                    role: "2D Digital Illustrator",
+                    summary: "Full-scene illustration outside a modern Pokémon Center with Bellibolt and an excited trainer.",
+                    tags: ["Environment Art", "Digital Illustration", "Character Art"],
+                    mediaType: "image",
+                    mediaSrc: "assets/IMG_0421.JPG",
+                    fileName: "IMG_0421.JPG",
+                    posterTheme: "pokecenter",
+                    details: "Architectural exterior illustration combining bold red-and-charcoal Pokéball storefront geometry with dynamic full-body character posing.",
+                    highlights: [
+                        "Two-point architectural framing of an open-air Pokémon Center",
+                        "Energetic character silhouette and bold flat-color lighting"
+                    ],
+                    links: [
+                        { label: "View GitHub Archive", url: "https://github.com/Muddkippz411" }
+                    ]
+                },
+                {
+                    id: "sienna-animatic",
+                    title: "\"Sienna\" — Character Animatic",
+                    category: "personal",
+                    subCategory: "2d-animation",
+                    categoryLabel: "Personal • 2D Animation",
+                    year: "2026",
+                    role: "2D Animator & Storyboard Artist",
+                    summary: "36-second lyric animatic set to 'Sienna' by The Marías, blending original characters and favorite anime/game inspirations.",
+                    tags: ["2D Animatic", "Storyboarding", "Music Sync"],
+                    mediaType: "video",
+                    mediaSrc: "assets/Sienna_Animation.mp4",
+                    fileName: "Sienna_Animation.mp4",
+                    duration: "0:36",
+                    posterTheme: "sienna",
+                    details: "An expressive 2D animatic exploring how we see pieces of ourselves in the characters we love, timed to 'Sienna' by The Marías.",
+                    highlights: [
+                        "36-second hand-drawn storyboard sequence synced to vocals and instrumentation",
+                        "Features original characters alongside tributes to One Piece, Dragon Ball, Genshin Impact, and Pokémon"
+                    ],
+                    links: [
+                        { label: "View GitHub Archive", url: "https://github.com/Muddkippz411" }
+                    ]
+                },
+                {
+                    id: "mudkip-comedy-skit",
+                    title: "Mudkip: \"Ugly and Dumb\" Skit",
+                    category: "personal",
+                    subCategory: "2d-animation",
+                    categoryLabel: "Personal • 2D Animation",
+                    year: "2026",
+                    role: "2D Animator & Comedic Timing",
+                    summary: "17-second lip-synced comedy animatic starring Mudkip with snappy expression smears and comedic punchlines.",
+                    tags: ["Lip Sync", "Comedy Animation", "Character Acting"],
+                    mediaType: "video",
+                    mediaSrc: "assets/Ugly+dumbAnimation.mp4",
+                    fileName: "Ugly+dumbAnimation.mp4",
+                    duration: "0:17",
+                    posterTheme: "mudkip-skit",
+                    details: "Short comedic voice-over animation focusing on exaggerated facial expressions, comic timing, and deadpan visual gags.",
+                    highlights: [
+                        "Frame-by-frame comedic facial expressions and visual punchlines",
+                        "Tight audio-to-pose synchronization"
+                    ],
+                    links: [
+                        { label: "View GitHub Archive", url: "https://github.com/Muddkippz411" }
+                    ]
+                },
+                {
+                    id: "undertale-soul-justice",
+                    title: "My Undertale Soul Type: Justice",
+                    category: "personal",
+                    subCategory: "2d-animation",
+                    categoryLabel: "Personal • 2D Animation",
+                    year: "2026",
+                    role: "2D Animator",
+                    summary: "18-second dramatic animatic revealing the yellow Justice SOUL trait with high-contrast black-and-gold visuals.",
+                    tags: ["2D Animation", "Undertale", "Visual Storytelling"],
+                    mediaType: "video",
+                    mediaSrc: "assets/Undertale soul.mp4",
+                    fileName: "Undertale soul.mp4",
+                    duration: "0:18",
+                    posterTheme: "undertale-justice",
+                    details: "A dramatic short animation building suspense from monochrome line art into a glowing yellow Justice heart reveal.",
+                    highlights: [
+                        "High-contrast dramatic color reveal synced to musical crescendo",
+                        "Expressive hand-lettered typography and sketch-style linework"
+                    ],
+                    links: [
+                        { label: "View GitHub Archive", url: "https://github.com/Muddkippz411" }
+                    ]
+                },
+                {
+                    id: "looping-the-dresses",
+                    title: "Looping Through the Dresses — Duchess Marie",
+                    category: "personal",
+                    subCategory: "2d-animation",
+                    categoryLabel: "Personal • 2D Animation",
+                    year: "2026",
+                    role: "Character Designer & 2D Animator",
+                    summary: "36-second costume showcase animatic set to 'Looping the Rooms' featuring Miss Diplomat Duchess Marie in 9 outfits.",
+                    tags: ["Costume Design", "2D Animation", "Character Turnaround"],
+                    mediaType: "video",
+                    mediaSrc: "assets/Looping the dresses.mp4",
+                    fileName: "Looping the dresses.mp4",
+                    duration: "0:36",
+                    posterTheme: "duchess-marie",
+                    details: "Rhythm-driven outfit loop showcasing nine distinct historical and fantasy-inspired dress designs for original character Miss Diplomat Duchess Marie.",
+                    highlights: [
+                        "9 bespoke dress and pattern designs animated on beat",
+                        "Smooth silhouette transitions and consistent character model sheets"
+                    ],
+                    links: [
+                        { label: "View GitHub Archive", url: "https://github.com/Muddkippz411" }
+                    ]
+                },
+
+                // --- CLASS PROJECTS ---
+                {
+                    id: "class-character-walk",
+                    title: "Character Walk & Sigh Cycle",
+                    category: "class",
+                    subCategory: "animation",
+                    categoryLabel: "Class • Animation",
+                    year: "2026",
+                    role: "2D Animation Student",
+                    summary: "2-second hand-drawn character walk cycle transitioning into an expressive pause and sigh.",
+                    tags: ["Walk Cycle", "2D Animation", "Character Acting"],
+                    mediaType: "video",
+                    mediaSrc: "assets/Character_Walk.mp4",
+                    fileName: "Character_Walk.mp4",
+                    duration: "0:02",
+                    posterTheme: "class-walk",
+                    details: "Class animation study practicing contact/passing poses, weight shift, and follow-through into an emotional breath beat.",
+                    highlights: [
+                        "Clean keyframe spacing for footfalls and tunic overlap",
+                        "Subtle acting beat at the end of the walk cycle"
+                    ],
+                    links: []
+                },
+                {
+                    id: "class-expression-take",
+                    title: "Close-Up Expression Take",
+                    category: "class",
+                    subCategory: "animation",
+                    categoryLabel: "Class • Animation",
+                    year: "2026",
+                    role: "2D Animation Student",
+                    summary: "Snappy close-up facial reaction take emphasizing anticipation, squash-and-stretch, and brow/mouth appeal.",
+                    tags: ["Facial Animation", "Squash & Stretch", "2D Study"],
+                    mediaType: "video",
+                    mediaSrc: "assets/Expression_Take.mp4",
+                    fileName: "Expression_Take.mp4",
+                    duration: "0:01",
+                    posterTheme: "class-expression",
+                    details: "Focused head-and-face animation exercise exploring rapid emotional transitions and strong silhouette readability.",
+                    highlights: [
+                        "Exaggerated squash-and-stretch facial landmarks",
+                        "Crisp key poses for instant emotional readability"
+                    ],
+                    links: []
+                },
+                {
+                    id: "class-final-animation",
+                    title: "Course Final: Run, Turn & Celebration",
+                    category: "class",
+                    subCategory: "animation",
+                    categoryLabel: "Class • Animation",
+                    year: "2026",
+                    role: "2D Animation Student",
+                    summary: "4.5-second final course piece combining a fast run-in, skid stop, head turn, and joyful arms-up celebration.",
+                    tags: ["Final Project", "2D Animation", "Character Performance"],
+                    mediaType: "video",
+                    mediaSrc: "assets/Final.mp4",
+                    fileName: "Final.mp4",
+                    duration: "0:05",
+                    posterTheme: "class-final",
+                    details: "Capstone 2D animation combining locomotion, momentum settle, anticipation, and an expressive happy reaction.",
+                    highlights: [
+                        "Combines speed-line run cycle, follow-through settle, and joyful anticipation",
+                        "Consistent volume preservation across multiple character angles"
+                    ],
+                    links: []
+                },
+                {
+                    id: "class-flour-sack",
+                    title: "Flour Sack Weight & Jump Study",
+                    category: "class",
+                    subCategory: "animation",
+                    categoryLabel: "Class • Animation",
+                    year: "2026",
+                    role: "2D Animation Student",
+                    summary: "5-second classic flour sack exercise demonstrating gravity, squash-and-stretch, anticipation, and tumbling physics.",
+                    tags: ["Animation Principles", "Flour Sack", "Physics & Weight"],
+                    mediaType: "video",
+                    mediaSrc: "assets/Flour_sack.mp4",
+                    fileName: "Flour_sack.mp4",
+                    duration: "0:05",
+                    posterTheme: "class-floursack",
+                    details: "Traditional animation foundational exercise conveying personality, mass, and momentum purely through a simple flour sack silhouette.",
+                    highlights: [
+                        "Clear squash-and-stretch on impact and mid-air arc",
+                        "Strong corner-pinning and volume control throughout the tumble"
+                    ],
+                    links: []
+                },
+                {
+                    id: "class-full-body-take",
+                    title: "Full-Body Reaction Take",
+                    category: "class",
+                    subCategory: "animation",
+                    categoryLabel: "Class • Animation",
+                    year: "2026",
+                    role: "2D Animation Student",
+                    summary: "Full-body character take showcasing posture shift, anticipation, and lively limb follow-through.",
+                    tags: ["Full-Body Acting", "2D Animation", "Keyframing"],
+                    mediaType: "video",
+                    mediaSrc: "assets/Full_Body_Take.mp4",
+                    fileName: "Full_Body_Take.mp4",
+                    duration: "0:02",
+                    posterTheme: "class-fullbody",
+                    details: "Full-figure animation study focusing on line of action, grounded foot placement, and expressive posture changes.",
+                    highlights: [
+                        "Coordinated head, torso, and foot timing",
+                        "Expressive line of action during the reaction beat"
+                    ],
+                    links: []
+                },
+                {
+                    id: "class-croissant-arc",
+                    title: "Arc & Wave Motion Study (GIF)",
+                    category: "class",
+                    subCategory: "animation",
+                    categoryLabel: "Class • Animation",
+                    year: "2026",
+                    role: "2D Animation Student",
+                    summary: "Looping frame-by-frame GIF studying curved form volume, segmented overlap, and fluid arc motion.",
+                    tags: ["Frame-by-Frame GIF", "Arcs & Overlap", "2D Study"],
+                    mediaType: "image",
+                    mediaSrc: "assets/IMG_0283.GIF",
+                    fileName: "IMG_0283.GIF",
+                    posterTheme: "class-gif1",
+                    details: "Hand-drawn looping GIF study practicing smooth curved arcs and segmented surface line consistency.",
+                    highlights: [
+                        "Seamless frame-by-frame loop",
+                        "Consistent 3D form wrapping across curved segments"
+                    ],
+                    links: []
+                },
+                {
+                    id: "class-bouncing-ball",
+                    title: "Bouncing Ball Timing & Spacing (GIF)",
+                    category: "class",
+                    subCategory: "animation",
+                    categoryLabel: "Class • Animation",
+                    year: "2026",
+                    role: "2D Animation Student",
+                    summary: "Classic looping bouncing ball GIF demonstrating parabolic arcs, ease-in/ease-out spacing, and ground impact.",
+                    tags: ["Timing & Spacing", "Bouncing Ball", "GIF Loop"],
+                    mediaType: "image",
+                    mediaSrc: "assets/IMG_0285.GIF",
+                    fileName: "IMG_0285.GIF",
+                    posterTheme: "class-gif2",
+                    details: "Foundational timing and spacing study illustrating acceleration under gravity and energy decay across bounces.",
+                    highlights: [
+                        "Accurate slow-in/slow-out spacing at the apex of each bounce",
+                        "Clean ground plane contact and momentum decay"
+                    ],
+                    links: []
+                },
+                {
+                    id: "class-sport-action",
+                    title: "Acrobatic Flip & Sport Action",
+                    category: "class",
+                    subCategory: "animation",
+                    categoryLabel: "Class • Animation",
+                    year: "2026",
+                    role: "2D Animation Student",
+                    summary: "5-second dynamic acrobatic leap and mid-air flip studying high-velocity arcs and landing recovery.",
+                    tags: ["Action Animation", "Dynamic Arcs", "2D Animation"],
+                    mediaType: "video",
+                    mediaSrc: "assets/Sport_Action.mp4",
+                    fileName: "Sport_Action.mp4",
+                    duration: "0:05",
+                    posterTheme: "class-sport",
+                    details: "High-energy action sequence practicing airborne rotation, foreshortened poses, and impactful landing recovery.",
+                    highlights: [
+                        "Dynamic off-screen leap arc and mid-air rotation",
+                        "Strong anticipation crouch and follow-through landing"
+                    ],
+                    links: []
+                }
+            ]
+        };
+
+        /**
+         * 2. CUSTOM ILLUSTRATED FALLBACK POSTER GENERATOR
+         */
+        function getPosterSVG(theme) {
+            const palettes = {
+                "mudkip-cafe": { bg1: "#1e293b", bg2: "#0284c7", accent: "#fb923c", label: "CAFÉ MUDKIP // ILLUSTRATION" },
+                "bellibolt-tea": { bg1: "#365314", bg2: "#eab308", accent: "#f472b6", label: "TEATIME BELLIBOLT // ILLUSTRATION" },
+                "pokecenter": { bg1: "#1e1b4b", bg2: "#dc2626", accent: "#38bdf8", label: "POKÉMON CENTER // ENVIRONMENT" },
+                "sienna": { bg1: "#312e81", bg2: "#6366f1", accent: "#fbbf24", label: "SIENNA ANIMATIC // 0:36" },
+                "mudkip-skit": { bg1: "#1e3a8a", bg2: "#2563eb", accent: "#fb923c", label: "COMEDY SKIT // 0:17" },
+                "undertale-justice": { bg1: "#09090b", bg2: "#27272a", accent: "#facc15", label: "JUSTICE SOUL // 0:18" },
+                "duchess-marie": { bg1: "#3b0764", bg2: "#7e22ce", accent: "#f9a8d4", label: "DUCHESS MARIE // 0:36" },
+                "class-walk": { bg1: "#18181b", bg2: "#3f3f46", accent: "#38bdf8", label: "WALK CYCLE STUDY" },
+                "class-expression": { bg1: "#1f2937", bg2: "#4b5563", accent: "#f43f5e", label: "EXPRESSION TAKE" },
+                "class-final": { bg1: "#0f172a", bg2: "#334155", accent: "#34d399", label: "COURSE FINAL ANIMATION" },
+                "class-floursack": { bg1: "#1c1917", bg2: "#44403c", accent: "#fbbf24", label: "FLOUR SACK PHYSICS" },
+                "class-fullbody": { bg1: "#1e293b", bg2: "#475569", accent: "#a855f7", label: "FULL BODY TAKE" },
+                "class-gif1": { bg1: "#27272a", bg2: "#52525b", accent: "#fb923c", label: "ARC & WAVE LOOP (GIF)" },
+                "class-gif2": { bg1: "#1f2937", bg2: "#374151", accent: "#22d3ee", label: "BOUNCING BALL (GIF)" },
+                "class-sport": { bg1: "#172554", bg2: "#1d4ed8", accent: "#facc15", label: "SPORT ACTION FLIP" }
+            };
+            const p = palettes[theme] || { bg1: "#0f172a", bg2: "#1e293b", accent: "#06b6d4", label: "PORTFOLIO WORK" };
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${p.bg1}"/>
+                        <stop offset="100%" stop-color="${p.bg2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="450" fill="url(#g)"/>
+                <circle cx="640" cy="110" r="95" fill="${p.accent}" fill-opacity="0.18"/>
+                <circle cx="170" cy="340" r="130" fill="${p.accent}" fill-opacity="0.12"/>
+                <rect x="60" y="60" width="680" height="330" rx="24" fill="none" stroke="${p.accent}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 8"/>
+                <text x="400" y="218" text-anchor="middle" fill="#ffffff" font-family="Comic Sans MS, Comic Sans, cursive, sans-serif" font-size="24" font-weight="bold">${p.label}</text>
+                <text x="400" y="255" text-anchor="middle" fill="${p.accent}" font-family="Comic Sans MS, Comic Sans, cursive, sans-serif" font-size="14">Click card to inspect details &amp; media</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        /**
+         * 3. RENDER PORTFOLIO GRID & FILTER LOGIC
+         */
+        let currentFilter = 'all';
+        let currentPersonalSubFilter = 'all';
+        let currentClassSubFilter = 'all';
+
+        const PERSONAL_SUBSECTION_META = {
+            "2d-animation": { label: "2D Animation", icon: "film" },
+            "3d-animation": { label: "3D Animation", icon: "box" },
+            "digital-drawings": { label: "Fully Rendered Drawings (Digital)", icon: "palette" },
+            "traditional-art": { label: "Traditional Art", icon: "brush" },
+            "music": { label: "Music", icon: "music" }
+        };
+
+        const CLASS_SUBSECTION_META = {
+            "unity": { label: "Unity", icon: "gamepad-2" },
+            "animation": { label: "Animation", icon: "film" },
+            "music-soundscapes": { label: "Music/Soundscapes", icon: "music" },
+            "traditional": { label: "Traditional", icon: "brush" }
+        };
+
+        function buildProjectCardHTML(project) {
+            const posterUrl = getPosterSVG(project.posterTheme);
+            let mediaPreviewHTML = '';
+
+            if (project.mediaType === 'video') {
+                mediaPreviewHTML = `
+                    <div class="relative h-48 overflow-hidden bg-dark-950 group/media">
+                        <img src="${posterUrl}" alt="${project.title}" class="w-full h-full object-cover">
+                        <video src="${project.mediaSrc}" muted loop playsinline preload="metadata"
+                            onloadeddata="this.classList.remove('opacity-0')"
+                            onerror="this.remove()"
+                            class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300"></video>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-dark-950/85 border border-slate-700/80 text-[11px] text-accent-cyan font-semibold">
+                            ${project.categoryLabel}
+                        </span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-dark-950/85 border border-slate-700/80 text-[11px] text-slate-300 flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3 text-accent-purple"></i>
+                            ${project.duration || 'Video'}
+                        </span>
+                    </div>
+                `;
+            } else {
+                const imgSrc = project.mediaType === 'image' ? project.mediaSrc : posterUrl;
+                mediaPreviewHTML = `
+                    <div class="relative h-48 overflow-hidden bg-dark-950">
+                        <img src="${imgSrc}" alt="${project.title}"
+                            onerror="this.onerror=null;this.src='${posterUrl}';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-dark-950/85 border border-slate-700/80 text-[11px] text-accent-cyan font-semibold">
+                            ${project.categoryLabel}
+                        </span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-dark-950/85 border border-slate-700/80 text-[11px] text-slate-300">
+                            ${project.year}
+                        </span>
+                    </div>
+                `;
+            }
+
+            return `
+                <article onclick="openProjectModal('${project.id}')"
+                    onmouseenter="const v=this.querySelector('video'); if(v) v.play().catch(()=>{});"
+                    onmouseleave="const v=this.querySelector('video'); if(v){ v.pause(); v.currentTime=0; }"
+                    class="group cursor-pointer rounded-2xl bg-dark-900/90 border border-slate-800 hover:border-accent-cyan/60 overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1 shadow-lg">
+                    <div>
+                        ${mediaPreviewHTML}
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white group-hover:text-accent-cyan transition-colors">
+                                ${project.title}
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1">${project.role}</p>
+                            <p class="text-sm text-slate-300 mt-3 line-clamp-3 leading-relaxed">
+                                ${project.summary}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-5 pt-2 flex flex-wrap gap-1.5">
+                        ${project.tags.slice(0, 3).map(tag => `
+                            <span class="px-2.5 py-1 rounded-lg bg-dark-800 border border-slate-700/70 text-[11px] text-slate-300">
+                                ${tag}
+                            </span>
+                        `).join('')}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderProjects(filter = 'all', subFilter = null) {
+            currentFilter = filter;
+            if (filter === 'personal' && subFilter !== null) {
+                currentPersonalSubFilter = subFilter;
+            }
+            if (filter === 'class' && subFilter !== null) {
+                currentClassSubFilter = subFilter;
+            }
+
+            const grid = document.getElementById('projects-grid');
+            const personalSubFiltersBar = document.getElementById('personal-subfilters');
+            const classSubFiltersBar = document.getElementById('class-subfilters');
+            if (!grid) return;
+
+            // Show sub-section bar only when Personal Projects is selected
+            if (personalSubFiltersBar) {
+                if (filter === 'personal') {
+                    personalSubFiltersBar.classList.remove('hidden');
+                    personalSubFiltersBar.classList.add('flex');
+                } else {
+                    personalSubFiltersBar.classList.add('hidden');
+                    personalSubFiltersBar.classList.remove('flex');
+                }
+            }
+
+            // Show sub-section bar only when Class Projects is selected
+            if (classSubFiltersBar) {
+                if (filter === 'class') {
+                    classSubFiltersBar.classList.remove('hidden');
+                    classSubFiltersBar.classList.add('flex');
+                } else {
+                    classSubFiltersBar.classList.add('hidden');
+                    classSubFiltersBar.classList.remove('flex');
+                }
+            }
+
+            // Special empty state for Professional Projects tab
+            if (filter === 'professional') {
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-3xl bg-dark-900/90 border border-dashed border-slate-700 p-12 sm:p-16 text-center flex flex-col items-center justify-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan">
+                            <i data-lucide="briefcase" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-xl sm:text-2xl font-bold text-white">
+                            If you hire me I can add your project here :)
+                        </p>
+                        <a href="#contact" class="mt-2 px-5 py-2.5 rounded-xl bg-accent-cyan hover:bg-cyan-400 text-dark-950 font-semibold text-sm transition-all">
+                            Get In Touch
+                        </a>
+                    </div>
+                `;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            // Grouped sub-sections view for Personal Projects
+            if (filter === 'personal') {
+                const activeSub = currentPersonalSubFilter;
+                const personalItems = PORTFOLIO_DATA.projects.filter(p => p.category === 'personal');
+                const subKeys = activeSub === 'all'
+                    ? Object.keys(PERSONAL_SUBSECTION_META)
+                    : [activeSub];
+
+                grid.innerHTML = subKeys.map(key => {
+                    const meta = PERSONAL_SUBSECTION_META[key];
+                    const items = personalItems.filter(p => p.subCategory === key);
+
+                    let sectionBody = '';
+                    if (items.length > 0) {
+                        sectionBody = `
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                ${items.map(buildProjectCardHTML).join('')}
+                            </div>
+                        `;
+                    } else if (key === 'music') {
+                        sectionBody = `
+                            <div class="rounded-2xl bg-dark-900/70 border border-dashed border-slate-800 p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <div class="flex items-center gap-3.5 text-center sm:text-left">
+                                    <div class="w-11 h-11 rounded-xl bg-accent-purple/15 border border-accent-purple/30 flex items-center justify-center text-accent-purple shrink-0">
+                                        <i data-lucide="disc" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-white">Original Electronic Tracks & Soundscapes</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">Listen to my latest compositions and sound experiments on SoundCloud, or upload tracks here anytime.</p>
+                                    </div>
+                                </div>
+                                <a href="https://on.soundcloud.com/g6cee39rLYA1H3WoPM" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-accent-purple/20 hover:bg-accent-purple/30 text-accent-purple border border-accent-purple/40 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all">
+                                    <span>Open SoundCloud</span>
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        `;
+                    } else {
+                        sectionBody = `
+                            <div class="rounded-2xl bg-dark-900/70 border border-dashed border-slate-800 p-8 text-center">
+                                <p class="text-sm text-slate-400">No ${meta.label.toLowerCase()} works uploaded yet — check back soon!</p>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="col-span-full space-y-4 ${activeSub === 'all' ? 'pt-4 first:pt-0' : ''}">
+                            <div class="flex items-center justify-between border-b border-slate-800/90 pb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-xl bg-accent-purple/15 border border-accent-purple/30 flex items-center justify-center text-accent-purple">
+                                        <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-white">${meta.label}</h3>
+                                </div>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-dark-800 text-slate-400 border border-slate-700/70">
+                                    ${items.length} ${items.length === 1 ? 'Work' : 'Works'}
+                                </span>
+                            </div>
+                            ${sectionBody}
+                        </div>
+                    `;
+                }).join('');
+
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            // Grouped sub-sections view for Class Projects
+            if (filter === 'class') {
+                const activeSub = currentClassSubFilter;
+                const classItems = PORTFOLIO_DATA.projects.filter(p => p.category === 'class');
+                const subKeys = activeSub === 'all'
+                    ? Object.keys(CLASS_SUBSECTION_META)
+                    : [activeSub];
+
+                grid.innerHTML = subKeys.map(key => {
+                    const meta = CLASS_SUBSECTION_META[key];
+                    const items = classItems.filter(p => p.subCategory === key);
+
+                    let sectionBody = '';
+                    if (items.length > 0) {
+                        sectionBody = `
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                ${items.map(buildProjectCardHTML).join('')}
+                            </div>
+                        `;
+                    } else {
+                        sectionBody = `
+                            <div class="rounded-2xl bg-dark-900/70 border border-dashed border-slate-800 p-8 text-center">
+                                <p class="text-sm text-slate-400">No ${meta.label.toLowerCase()} class works uploaded yet — check back soon!</p>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="col-span-full space-y-4 ${activeSub === 'all' ? 'pt-4 first:pt-0' : ''}">
+                            <div class="flex items-center justify-between border-b border-slate-800/90 pb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-xl bg-accent-cyan/15 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan">
+                                        <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-white">${meta.label}</h3>
+                                </div>
+                                <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-dark-800 text-slate-400 border border-slate-700/70">
+                                    ${items.length} ${items.length === 1 ? 'Work' : 'Works'}
+                                </span>
+                            </div>
+                            ${sectionBody}
+                        </div>
+                    `;
+                }).join('');
+
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            const filtered = filter === 'all'
+                ? PORTFOLIO_DATA.projects
+                : PORTFOLIO_DATA.projects.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(buildProjectCardHTML).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Filter button click handlers
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-accent-cyan', 'text-dark-950', 'font-semibold');
+                    b.classList.add('bg-dark-800', 'text-slate-300');
+                });
+                btn.classList.add('active', 'bg-accent-cyan', 'text-dark-950', 'font-semibold');
+                btn.classList.remove('bg-dark-800', 'text-slate-300');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // Personal sub-section filter button click handlers
+        document.querySelectorAll('.personal-subfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.personal-subfilter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-accent-purple', 'text-white', 'font-semibold');
+                    b.classList.add('bg-dark-800', 'text-slate-300');
+                });
+                btn.classList.add('active', 'bg-accent-purple', 'text-white', 'font-semibold');
+                btn.classList.remove('bg-dark-800', 'text-slate-300');
+                renderProjects('personal', btn.dataset.subfilter);
+            });
+        });
+
+        // Class sub-section filter button click handlers
+        document.querySelectorAll('.class-subfilter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.class-subfilter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-accent-cyan', 'text-dark-950', 'font-semibold');
+                    b.classList.add('bg-dark-800', 'text-slate-300');
+                });
+                btn.classList.add('active', 'bg-accent-cyan', 'text-dark-950', 'font-semibold');
+                btn.classList.remove('bg-dark-800', 'text-slate-300');
+                renderProjects('class', btn.dataset.subfilter);
+            });
+        });
+
+        // Local file loader so user can test local images/videos right in the browser
+        const localMediaInput = document.getElementById('local-media-loader');
+        if (localMediaInput) {
+            localMediaInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files || []);
+                if (!files.length) return;
+                let matchedCount = 0;
+
+                files.forEach(file => {
+                    const objectUrl = URL.createObjectURL(file);
+                    const normalized = file.name.toLowerCase();
+                    PORTFOLIO_DATA.projects.forEach(proj => {
+                        if (proj.fileName && proj.fileName.toLowerCase() === normalized) {
+                            proj.mediaSrc = objectUrl;
+                            matchedCount++;
+                        }
+                    });
+                });
+
+                renderProjects(currentFilter);
+                showToast(matchedCount > 0
+                    ? `Loaded ${matchedCount} local file(s) into portfolio cards!`
+                    : `Selected ${files.length} file(s). Match filenames (e.g. IMG_0396.JPG) to preview!`);
+            });
+        }
+
+        /**
+         * 4. MODALS & UTILITIES
+         */
+        function openProjectModal(projectId) {
+            const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            const posterUrl = getPosterSVG(project.posterTheme);
+            let modalMediaHTML = '';
+
+            if (project.mediaType === 'video') {
+                modalMediaHTML = `
+                    <div class="relative rounded-2xl overflow-hidden bg-dark-950 border border-slate-800 mb-5">
+                        <video src="${project.mediaSrc}" poster="${posterUrl}" controls playsinline class="w-full max-h-[380px] object-contain mx-auto bg-black"></video>
+                    </div>
+                `;
+            } else {
+                const imgSrc = project.mediaType === 'image' ? project.mediaSrc : posterUrl;
+                modalMediaHTML = `
+                    <img src="${imgSrc}" alt="${project.title}"
+                        onerror="this.onerror=null;this.src='${posterUrl}';"
+                        class="w-full max-h-[360px] object-contain rounded-2xl mb-5 border border-slate-800 bg-dark-950">
+                `;
+            }
+
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = `
+                <div class="flex items-center gap-2 text-xs text-accent-cyan mb-2">
+                    <span>${project.categoryLabel}</span>
+                    <span>•</span>
+                    <span>${project.year}</span>
+                    <span>•</span>
+                    <span>${project.role}</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white mb-4">${project.title}</h3>
+                
+                ${modalMediaHTML}
+
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+                    ${project.details}
+                </p>
+
+                <div class="mb-6">
+                    <h4 class="text-xs uppercase tracking-wider text-slate-400 mb-2.5">Key Highlights</h4>
+                    <ul class="space-y-2">
+                        ${project.highlights.map(item => `
+                            <li class="flex items-start gap-2.5 text-sm text-slate-300">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-emerald shrink-0 mt-0.5"></i>
+                                <span>${item}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-800">
+                    <div class="flex flex-wrap gap-1.5">
+                        ${project.tags.map(t => `<span class="px-2.5 py-1 rounded-lg bg-dark-800 text-xs text-slate-300">${t}</span>`).join('')}
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        ${(project.links || []).map(link => `
+                            <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-accent-cyan hover:bg-cyan-400 text-dark-950 font-semibold text-xs flex items-center gap-1.5 transition-all">
+                                <span>${link.label}</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openResumeModal(e) {
+            if (e) e.preventDefault();
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = `
+                <div class="flex items-center gap-2 text-xs text-accent-purple mb-2">
+                    <i data-lucide="file-check" class="w-4 h-4"></i>
+                    <span>LINDSAY LUST'S PORTFOLIO // CV 2026</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white mb-1">Lindsay Lust</h3>
+                <p class="text-sm text-slate-400 mb-6">Gameplay Programmer • 2D Animator • Technical Sound Designer</p>
+
+                <div class="space-y-5 text-sm">
+                    <div class="p-4 rounded-2xl bg-dark-950 border border-slate-800">
+                        <h4 class="font-bold text-white mb-1">Core Disciplines</h4>
+                        <p class="text-slate-400">Unity Engine (C#), 2D Frame-by-Frame Character Animation, Digital Illustration, Physics & Movement Systems, Electronic Music Production & SFX.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-dark-950 border border-slate-800">
+                        <h4 class="font-bold text-white mb-1">Selected Experience</h4>
+                        <p class="text-slate-300 font-semibold">Indie Game Developer, Animator & Composer (2021 – Present)</p>
+                        <p class="text-slate-400 mt-1">Created playable Unity prototypes, hand-drawn 2D animatics, character turnarounds, and original soundtracks on SoundCloud and GitHub.</p>
+                    </div>
+                </div>
+            `;
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.querySelectorAll('video').forEach(v => v.pause());
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('detail-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'detail-modal') closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        function copyEmail() {
+            const email = PORTFOLIO_DATA.email;
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Copied ${email} to clipboard!`);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const label = document.getElementById('toast-message');
+            label.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Mobile navigation toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        // Initial render on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjects('all');
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
